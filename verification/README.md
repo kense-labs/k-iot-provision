@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `91a2e51635e741a0fb00f31e89a48222beb124c8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3a29af08cd35b68cae5d03af81a7dac9676cae3b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为物联网设备安全入网登记册，校验硬件序列号与签发令牌哈希并拒绝重复登记覆盖已入网设备。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 6 个，为假的有 10 个。
 - 输入边界为重复序列号、非法令牌与容量上限共 16 组设备登记验证。
-- 契约文件 SHA-256 为 `1c502399b4e3814d47d5e439c90a1ea1784f5e6a7719173942e9b5df34b0b9d0`。
+- 契约文件 SHA-256 为 `cfea8c5ee705f23c53841621aa9a3117b6428623587791168c3e888677ec4487`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::has_serial(reg.serials[..], reg.count, serial) {` 改为 `    if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if iot_provision_core::has_serial(reg.serials[..], reg.count, serial) {` 改为 `    if false {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
