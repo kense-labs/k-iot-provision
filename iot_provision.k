@@ -1,7 +1,7 @@
 namespace iot_provision;
 
 import std;
-import .internal.core;
+import .internal.iot_provision_core;
 
 struct ProvisionRegistry {
     count:   i64     = 0,
@@ -26,7 +26,7 @@ fn register_device(reg: ProvisionRegistry&, serial: i64, token: i64) -> Provisio
     if serial <= 0 || token < 1000 {
         return ProvisionResult { ok: false, rc: 1, total_devices: reg.count };
     }
-    if core::has_serial(reg.serials[..], reg.count, serial) {
+    if iot_provision_core::has_serial(reg.serials[..], reg.count, serial) {
         return ProvisionResult { ok: false, rc: 2, total_devices: reg.count };
     }
     if reg.count >= 16 {
